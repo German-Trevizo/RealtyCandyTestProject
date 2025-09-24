@@ -14,14 +14,17 @@
         rel="canonical"
         href="https://getbootstrap.com/docs/5.3/examples/cover/" />
 
+
+
     <link href="{{ asset('/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" />
     <link href="{{asset('/css/cover.css')}}" rel="stylesheet" />
 
     <script src="{{asset('/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
 
 
-    <meta name="theme-color" content="#712cf9" />
-
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js" defer></script>
 
     <style>
         .bd-placeholder-img {
@@ -128,15 +131,17 @@
         <main class="px-3">
             <h1>Find your Market</h1>
             <p class="lead">
-                Esta página te permite buscar mercados utilizando la API de Parcl Labs y Laravel.
+                Esta página te permite buscar mercados utilizando la API de Parcl Labs y Laravel. Ingresa la ciudad en la que deseas buscar
             </p>
-            <form action="/search/market" class="d-flex" role="search" method="POST">
+
+            <!-- <form  action="/search/market" class="d-flex" role="search" method="POST">  -->
+            <form action="#" enctype="multipart/form-data" class="d-flex" autocomplete="off" role="search" method="POST">
                 @csrf
                 <input name="lsearch" id="lsearch" class="form-control me-2" type="search" placeholder="Market Search"> </input>
-                <button type="submit" class="btn btn-lg btn-light fw-bold border-white bg-white">Lets Go</button>
+
+            </form>
             </form>
 
-           
         </main>
         <footer class="mt-auto text-white-50">
             <p>
@@ -145,6 +150,41 @@
             </p>
         </footer>
     </div>
+
+    <script
+        src="https://code.jquery.com/jquery-3.7.1.js"
+        integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+
+
+    <script type="text/javascript">
+        var path = "{{ route('autocomplete') }}";
+        $("#lsearch").autocomplete({
+            delay: 250,
+            minLength: 2,
+            autoFocus: true,
+            source: function(request, response) {
+                $.ajax({
+                    url: path,
+                    type: 'GET',
+                    dataType: "json",
+                    data: {
+                        search: request.term
+                    },
+                    success: function(names) {
+                        response(names);
+                        console.log(names);
+                    }
+                });
+            },
+            select: function(event, ui) {
+                $('#lsearch').val(ui.item.label);
+                window.location.href = "/search/detail/" + ui.item.value + "/" + ui.item.label;
+                return false;
+            }
+        });
+    </script>
 
 </body>
 

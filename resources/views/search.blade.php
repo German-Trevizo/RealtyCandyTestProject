@@ -133,23 +133,58 @@
         <div class="album py-5">
             <div class="container">
                 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
-                    @foreach ($consulta as $items)
 
-                    <form action="/search/detail" method="post">
-                        <div class="col">
-                            <div class="card shadow-sm">
-                                <div class=" card-body">
-                                    <p class="card-text">Lugar: {{-- {{ $items[0]['name'] }} --}} </p>
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <div class="btn-group">
-                                            <button type="submit">Ver mas</button>
-                                        </div>
+                    @foreach(($consulta['items'] ?? []) as $it)
+                    <div class="col">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <p class="card-text">Lugar: {{ $it['name'] ?? 'N/A' }}</p>
+                                <p class="card-text">Estado: {{ $it['state_abbreviation'] ?? 'N/A' }}</p>
+                                <p class="card-text">Location: {{ $it['location_type'] ?? 'N/A' }}</p>
+                                <p class="card-text">Población: {{ number_format($it['total_population'] ?? 0) }}</p>
+                                <p class="card-text">Ingreso medio: ${{ number_format($it['median_income'] ?? 0) }}</p>
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="btn-group">
+                                        <a
+                                            href="search/detail/{{ $it['parcl_id'] ?? '' }}"
+                                            target="_blank" rel="noopener noreferrer"
+                                            class="btn btn-primary btn-sm">
+                                            Ver más
+                                        </a>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </form>
+                    </div>
                     @endforeach
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre</th>
+                                <th>Estado</th>
+                                <th>Tipo</th>
+                                <th>Población</th>
+                                <th>Ingreso medio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($consulta['items'] ?? [] as $it)
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+                                <td>{{ $it['name'] ?? 'N/A' }}</td>
+                                <td>{{ $it['state_abbreviation'] ?? 'N/A' }}</td>
+                                <td>{{ $it['location_type'] ?? 'N/A' }}</td>
+                                <td>{{ number_format($it['total_population'] ?? 0) }}</td>
+                                <td>{{ number_format($it['median_income'] ?? 0) }}</td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+
+                    {{dd($consulta)}}
                 </div>
             </div>
         </div>
