@@ -124,7 +124,7 @@
                                 aria-current="page"
                                 href="/">Home</a>
                             <a class="nav-link fw-bold py-1 px-0" href="#">Features</a>
-                            <a class="nav-link fw-bold py-1 px-0" href="/details">Contact</a>
+                            <a class="nav-link fw-bold py-1 px-0" href="#">Contact</a>
                         </nav>
                     </div>
                 </header>
@@ -135,107 +135,114 @@
     <!-- Google Maps Embed API -->
     <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d17446541.662699547!2d-111.23193145568638!3d40.98460323463471!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54eab584e432360b%3A0x1c3bb99243deb742!2sEstados%20Unidos!5e0!3m2!1ses!2smx!4v1758689219593!5m2!1ses!2smx" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 
-    <div class="row g-5">
-        <div class="col-md-8">
-            <h3 class="pb-4 mb-4 fst-italic border-bottom">Market Metrics of {{$nombre}}</h3>
-            <article class="blog-post">
-                <h2 class="display-5 link-body-emphasis mb-1">Median Price</h2>
-                <canvas id="medianPriceChart" height="120"></canvas>
-            </article>
-            <article class="blog-post">
-                <h2 class="display-5 link-body-emphasis mb-1">Sales Inventary</h2>
-                <canvas id="inventoryChart" height="140"></canvas>
-            </article>
-           <!-- <article class="blog-post">
+    <main class="container">
+        <div class="album py-5">
+            <div class="container">
+                <div class="row g-5">
+                    <div class="col-md-8">
+                        <h2 class="display-5 link-body-emphasis mb-1">Market Metrics of {{$nombre}}</h2>
+
+                        <!--        <h3 class="pb-4 mb-4 fst-italic border-bottom">Market Metrics of {{$nombre}}</h3>-->
+                        <div class="mt-5">
+                            <article class="blog-post mb-5">
+                                <h3 class="pb-4 mb-4 fst-italic border-bottom">Median Price</h3>
+                                <canvas id="medianPriceChart" height="120"></canvas>
+                            </article>
+                            <article class="blog-post mb-5">
+                                <h3 class="pb-4 mb-4 fst-italic border-bottom">Sales Inventary</h3>
+                                <canvas id="inventoryChart" height="140"></canvas>
+                            </article>
+                        </div>
+                        <!-- <article class="blog-post">
                 <h2 class="display-5 link-body-emphasis mb-1">Price Changes</h2>
                 <nav class="blog-pagination" aria-label="Pagination">
                     <canvas id="priceChangesChart" height="120"></canvas>
                 </nav>
             </article> -->
-        </div>
-        <div id="estachido" class="col-md-4">
-            <div class="position-sticky" style="top: 4.5rem">
-                <div class="p-4 mb-3 bg-body-tertiary rounded">
-                    <h4 class="fst-italic">About</h4>
-                    <p class="mb-0">
-                        This application allows you to explore and analyze the real estate market of the selected city. We aim to collect and display key information about prices, inventory, and market trends to help you make informed decisions, whether you are a buyer, seller, or simply interested in understanding the sector's behavior in your area.</p>
+                    </div>
+                    <div id="estachido" class="col-md-4">
+                        <div class="position-sticky" style="top: 4.5rem">
+                            <div class="p-4 mb-3 bg-body-tertiary rounded">
+                                <h4 class="fst-italic">About</h4>
+                                <p class="mb-0">
+                                    This application allows you to explore and analyze the real estate market of the selected city. We aim to collect and display key information about prices, inventory, and market trends to help you make informed decisions, whether you are a buyer, seller, or simply interested in understanding the sector's behavior in your area.</p>
+                            </div>
+                            <div>
+                                <h4 class="fst-italic">Recent Real State posts</h4>
+                                <ul class="list-unstyled">
+                                    <li>
+                                        <a
+                                            class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top"
+                                            href="#">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <!-- Techo -->
+                                                <path d="M3 10.5L12 3l9 7.5" />
+                                                <!-- Cuerpo de la casa -->
+                                                <path d="M5 10v10h14V10" />
+                                                <!-- Puerta -->
+                                                <path d="M9 20v-6h6v6" />
+                                                <title>House (outline)</title>
+                                            </svg>
+
+                                            <div class="col-lg-8">
+                                                <h6 class="mb-0">House in new york</h6>
+                                                <small class="text-body-secondary">September 15, 2025</small>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a
+                                            class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top"
+                                            href="#">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" aria-hidden="true" fill="currentColor">
+                                                <path d="M12 3 3 10.5V21a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1V10.5L12 3z" />
+                                                <title>House (solid)</title>
+                                            </svg>
+
+                                            <div class="col-lg-8">
+                                                <h6 class="mb-0">House Chicago</h6>
+                                                <small class="text-body-secondary">September 14, 2025</small>
+                                            </div>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a
+                                            class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top"
+                                            href="#">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                                <!-- Volumen -->
+                                                <rect x="4" y="3" width="16" height="18" rx="2" ry="2" />
+                                                <!-- Ventanas -->
+                                                <path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2" />
+                                                <!-- Puerta -->
+                                                <rect x="10.5" y="17" width="3" height="4" fill="currentColor" stroke="none" />
+                                                <title>Apartment Building</title>
+                                            </svg>
+
+                                            <div class="col-lg-8">
+                                                <h6 class="mb-0">
+                                                    House Los Angeles totally modern and new
+                                                </h6>
+                                                <small class="text-body-secondary">September 13, 2025</small>
+                                            </div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
-                <div>
-                    <h4 class="fst-italic">Recent Real State posts</h4>
-                    <ul class="list-unstyled">
-                        <li>
-                            <a
-                                class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top"
-                                href="#">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <!-- Techo -->
-                                    <path d="M3 10.5L12 3l9 7.5" />
-                                    <!-- Cuerpo de la casa -->
-                                    <path d="M5 10v10h14V10" />
-                                    <!-- Puerta -->
-                                    <path d="M9 20v-6h6v6" />
-                                    <title>House (outline)</title>
-                                </svg>
-
-                                <div class="col-lg-8">
-                                    <h6 class="mb-0">House in new york</h6>
-                                    <small class="text-body-secondary">September 15, 2025</small>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top"
-                                href="#">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" aria-hidden="true" fill="currentColor">
-                                    <path d="M12 3 3 10.5V21a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1V10.5L12 3z" />
-                                    <title>House (solid)</title>
-                                </svg>
-
-                                <div class="col-lg-8">
-                                    <h6 class="mb-0">House Chicago</h6>
-                                    <small class="text-body-secondary">September 14, 2025</small>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a
-                                class="d-flex flex-column flex-lg-row gap-3 align-items-start align-items-lg-center py-3 link-body-emphasis text-decoration-none border-top"
-                                href="#">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                                    <!-- Volumen -->
-                                    <rect x="4" y="3" width="16" height="18" rx="2" ry="2" />
-                                    <!-- Ventanas -->
-                                    <path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2" />
-                                    <!-- Puerta -->
-                                    <rect x="10.5" y="17" width="3" height="4" fill="currentColor" stroke="none" />
-                                    <title>Apartment Building</title>
-                                </svg>
-
-                                <div class="col-lg-8">
-                                    <h6 class="mb-0">
-                                        House Los Angeles totally modern and new
-                                    </h6>
-                                    <small class="text-body-secondary">September 13, 2025</small>
-                                </div>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-    </div>
 
     </main>
-    <div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
-        <footer class="mt-auto text-white-50">
-            <p>
-                <a href="https://realtycandy.com/" class="text-white">RealtyCandy</a>
-                Test Project by <a href="https://www.linkedin.com/in/german-omar-trevizo" class="text-white">German Trevizo</a>.
-            </p>
-        </footer>
-    </div>
+
+    <footer class="mt-auto text-white-50">
+        <p>
+            <a href="https://realtycandy.com/" class="text-white">RealtyCandy</a>
+            Test Project by <a href="https://www.linkedin.com/in/german-omar-trevizo" class="text-white">German Trevizo</a>.
+        </p>
+    </footer>
+
 
 
 
@@ -249,8 +256,8 @@
     // Usamos los nombres que se mandaron en el return del controller.
     const eventPrices = @json($precios ?? []);
     const forSaleInv = @json($ventas ?? []);
-   // const priceChanges = @json($inventario ?? []);
- //   const marketLabel = @json($marketLabel ?? null);
+    // const priceChanges = @json($inventario ?? []);
+    //   const marketLabel = @json($marketLabel ?? null);
 
     //probamos que llegan los datos
     console.log('housingStock:', eventPrices);

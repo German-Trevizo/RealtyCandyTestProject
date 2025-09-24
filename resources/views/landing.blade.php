@@ -124,15 +124,14 @@
                         aria-current="page"
                         href="/">Home</a>
                     <a class="nav-link fw-bold py-1 px-0" href="#">Features</a>
-                    <a class="nav-link fw-bold py-1 px-0" href="/details">Contact</a>
+                    <a class="nav-link fw-bold py-1 px-0" href="#">Contact</a>
                 </nav>
             </div>
         </header>
         <main class="px-3">
             <h1>Find your Market</h1>
             <p class="lead">
-                Esta página te permite buscar mercados utilizando la API de Parcl Labs y Laravel. Ingresa la ciudad en la que deseas buscar
-            </p>
+                This page allows you to search for markets using the Parcl Labs API and Laravel. Enter the city you want to explore to discover available markets and detailed information.</p>
 
             <!-- <form  action="/search/market" class="d-flex" role="search" method="POST">  -->
             <form action="#" enctype="multipart/form-data" class="d-flex" autocomplete="off" role="search" method="POST">
